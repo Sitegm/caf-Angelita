@@ -110,14 +110,14 @@
 
   <!-- NAVBAR -->
   <header class="fixed top-1 inset-x-0 z-50 transition-all duration-300 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3 group">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
         <img 
           src="logotipo.jpg" 
           alt="Logotipo Café Angelita" 
-          class="w-12 h-12 rounded-full object-cover ring-1 ring-espresso/15 shadow-sm group-hover:scale-105 transition-transform duration-300"
+          class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover ring-1 ring-espresso/15 shadow-sm group-hover:scale-105 transition-transform duration-300"
         />
-        <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.25em] text-latte border-l border-espresso/15 pl-3">
+        <span class="hidden lg:inline-block text-[10px] uppercase tracking-[0.25em] text-latte border-l border-espresso/15 pl-3">
           Café · Bistrô · 409 Sul
         </span>
       </a>
@@ -130,12 +130,12 @@
         <a href="#localizacao" class="hover:text-gold transition-colors">Localização</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a href="cardapio.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-medium hover:bg-roast transition-all shadow-sm">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="cardapio.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-espresso text-cream text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest font-medium hover:bg-roast transition-all shadow-sm whitespace-nowrap">
           <span>Cardápio Completo</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-espresso hover:bg-sand" aria-label="Abrir menu">
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-espresso hover:bg-sand shrink-0" aria-label="Abrir menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
@@ -152,46 +152,47 @@
   </header>
 
   <!-- HERO SECTION -->
-  <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 scene-3d">
+  <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-28 scene-3d">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <!-- Texto -->
-        <div class="lg:col-span-6 space-y-6 reveal-3d is-visible">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-espresso/10 text-xs uppercase tracking-[0.2em] text-roast">
+        <div class="lg:col-span-6 space-y-6 reveal-3d is-visible text-center sm:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-espresso/10 text-xs uppercase tracking-[0.2em] text-roast mx-auto sm:mx-0">
             <span class="w-2 h-2 rounded-full bg-gold"></span>
             Asa Sul · Brasília — DF
           </div>
           
-          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[64px] font-semibold leading-[1.05] text-espresso">
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-semibold leading-[1.05] text-espresso">
             A alma de um <span class="italic font-normal text-latte">bistrô europeu</span> no coração de Brasília.
           </h1>
           
-          <p class="text-base sm:text-lg text-roast/80 leading-relaxed max-w-xl">
+          <p class="text-base sm:text-lg text-roast/80 leading-relaxed max-w-xl mx-auto sm:mx-0">
             Do café da manhã artesanal ao jantar sob luz acolhedora. Pães de fermentação natural assados na casa, salmão defumado próprio, brunchs completos e gastronomia autoral na 409 Sul.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="cardapio.html" class="px-7 py-4 rounded-full bg-espresso text-cream text-xs uppercase tracking-[0.18em] font-semibold hover:bg-roast hover:-translate-y-0.5 transition-all shadow-md">
+          <!-- Botões centralizados no mobile -->
+          <div class="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-3 sm:gap-4 pt-2">
+            <a href="cardapio.html" class="w-full sm:w-auto text-center px-7 py-4 rounded-full bg-espresso text-cream text-xs uppercase tracking-[0.18em] font-semibold hover:bg-roast hover:-translate-y-0.5 transition-all shadow-md">
               Acessar Cardápio
             </a>
-            <a href="#executivo" class="px-7 py-4 rounded-full border border-espresso/25 text-espresso text-xs uppercase tracking-[0.18em] font-semibold hover:bg-sand hover:-translate-y-0.5 transition-all">
+            <a href="#executivo" class="w-full sm:w-auto text-center px-7 py-4 rounded-full border border-espresso/25 text-espresso text-xs uppercase tracking-[0.18em] font-semibold hover:bg-sand hover:-translate-y-0.5 transition-all">
               Menu Executivo
             </a>
           </div>
 
-          <!-- Destaques rápidos -->
-          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-espresso/10">
-            <div>
-              <p class="font-serif text-2xl font-bold text-espresso">Fermentação</p>
-              <p class="text-xs text-latte mt-0.5">Padaria própria diária</p>
+          <!-- Destaques rápidos (sem encavalar no mobile) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 pt-8 border-t border-espresso/10 text-center sm:text-left">
+            <div class="p-3.5 sm:p-0 rounded-2xl sm:rounded-none bg-sand/60 sm:bg-transparent border border-espresso/10 sm:border-0">
+              <p class="font-serif text-2xl font-bold text-espresso leading-tight">Fermentação</p>
+              <p class="text-xs text-latte mt-1">Padaria própria diária</p>
             </div>
-            <div>
-              <p class="font-serif text-2xl font-bold text-espresso">4 Ambientes</p>
-              <p class="text-xs text-latte mt-0.5">Mezanino, pátio e varanda</p>
+            <div class="p-3.5 sm:p-0 rounded-2xl sm:rounded-none bg-sand/60 sm:bg-transparent border border-espresso/10 sm:border-0">
+              <p class="font-serif text-2xl font-bold text-espresso leading-tight">4 Ambientes</p>
+              <p class="text-xs text-latte mt-1">Mezanino, pátio e varanda</p>
             </div>
-            <div>
-              <p class="font-serif text-2xl font-bold text-espresso">08h às 22h30</p>
-              <p class="text-xs text-latte mt-0.5">Café, almoço e jantar</p>
+            <div class="p-3.5 sm:p-0 rounded-2xl sm:rounded-none bg-sand/60 sm:bg-transparent border border-espresso/10 sm:border-0">
+              <p class="font-serif text-2xl font-bold text-espresso leading-tight">08h às 22h30</p>
+              <p class="text-xs text-latte mt-1">Café, almoço e jantar</p>
             </div>
           </div>
         </div>
