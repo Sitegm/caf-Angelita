@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio Completo — Café Angelita | 409 Sul, Brasília</title>
+  <meta name="description" content="Cardápio digital completo do Café Angelita: cafés especiais, brunch, sanduíches artesanais, ovos benedicts, tartines, pratos principais, sobremesas e drinks." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F2EAE0',
+            espresso: '#231812',
+            roast: '#3D291E',
+            latte: '#8C6D53',
+            gold: '#C49A5B',
+            sage: '#4A5D4E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF6F0; }
+    ::-webkit-scrollbar-thumb { background: #C49A5B; border-radius: 999px; }
+
+    .scene-3d {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      will-change: transform;
+    }
+
+    .card-3d-lift {
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translate3d(0, -4px, 12px);
+      box-shadow: 0 20px 36px -12px rgba(35, 24, 18, 0.16);
+    }
+
+    .glare-3d {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(196, 154, 91, 0.18) 0%,
+        transparent 65%
+      );
+      z-index: 10;
+    }
+
+    .card-3d:hover .glare-3d {
+      opacity: 1;
+    }
+
+    .reveal-3d {
+      opacity: 0;
+      transform: translate3d(0, 24px, -24px) rotateX(5deg);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-3d.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotateX(0deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-3d, .reveal-3d {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .glare-3d { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-gold/30 selection:text-espresso overflow-x-hidden">
+
+  <!-- BARRA DE PROGRESSO DO SCROLL -->
+  <div class="fixed top-0 inset-x-0 z-[60] h-1 bg-espresso/10 pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-latte via-gold to-roast transition-[width] duration-75"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-1 inset-x-0 z-50 bg-cream/95 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img 
+          src="logotipo.jpg" 
+          alt="Logotipo Café Angelita" 
+          class="w-12 h-12 rounded-full object-cover ring-1 ring-espresso/15 shadow-sm group-hover:scale-105 transition-transform duration-300"
+        />
+        <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.25em] text-latte border-l border-espresso/15 pl-3">
+          Cardápio Digital · 409 Sul
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-roast">
+        <a href="index.html#sobre" class="hover:text-gold transition-colors">A Casa</a>
+        <a href="index.html#ambientes" class="hover:text-gold transition-colors">Ambientes</a>
+        <a href="index.html#executivo" class="hover:text-gold transition-colors">Menu Executivo</a>
+        <a href="cardapio.html" class="text-gold font-semibold">Cardápio</a>
+        <a href="index.html#localizacao" class="hover:text-gold transition-colors">Localização</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-espresso/20 text-espresso text-xs uppercase tracking-widest font-semibold hover:bg-sand transition-all">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>Início</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CABEÇALHO DA PÁGINA DE CARDÁPIO -->
+  <section class="pt-28 pb-10 bg-sand/70 border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Gastronomia & Cafeteria · Edição 2026</span>
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso mt-1">Cardápio Completo</h1>
+          <p class="text-sm sm:text-base text-roast/80 mt-2 max-w-2xl">
+            Pães de fermentação natural assados diariamente na nossa padaria, salmão defumado na casa e receitas artesanais.
+          </p>
+        </div>
+        <a href="index.html#executivo" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-espresso text-cream text-xs uppercase tracking-wider font-medium hover:bg-roast transition-colors self-start md:self-auto">
+          Ver Menu Executivo (Almoço & Jantar) →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA STICKY DE BUSCA E FILTROS -->
+  <div class="sticky top-[84px] z-40 bg-cream/95 backdrop-blur-md border-b border-espresso/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
+      <div class="flex flex-col md:flex-row gap-3 justify-between">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-latte absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          <input 
+            type="text" 
+            id="menu-search" 
+            placeholder="Buscar prato, ingrediente ou código (ex: Croque, Salmão, 150)..." 
+            class="w-full pl-12 pr-10 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-gold"
+          />
+          <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-latte hover:text-espresso px-2 py-1">Limpar</button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button data-diet="all" class="diet-btn px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-espresso text-cream transition-all">
+            Todos
+          </button>
+          <button data-diet="VT" class="diet-btn px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-white text-roast hover:bg-sand border border-espresso/10 transition-all">
+            🌿 Vegetariano (VT)
+          </button>
+          <button data-diet="VG" class="diet-btn px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-white text-roast hover:bg-sand border border-espresso/10 transition-all">
+            🌱 Vegano (VG)
+          </button>
+        </div>
+      </div>
+
+      <div id="category-tabs" class="flex items-center gap-2 flex-wrap pt-1"></div>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO DO CARDÁPIO -->
+  <main class="py-12 scene-3d">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="menu-container" class="space-y-14"></div>
+
+      <div class="mt-16 p-6 rounded-2xl bg-sand/80 border border-espresso/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-roast">
+        <div class="space-y-1">
+          <p><strong>Informações importantes:</strong> Taxa de serviço opcional de 13%.</p>
+          <p>Opções com pão sem glúten disponíveis sob consulta (+ R$ 10,00 nos pratos com ovos). Leite vegetal ou sem lactose disponível para cafés e vitaminas.</p>
+        </div>
+        <span class="uppercase tracking-widest font-semibold text-espresso shrink-0">Se beber, não dirija</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTÃO VOLTAR AO TOPO -->
+  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-espresso text-cream shadow-lg hover:bg-gold hover:text-espresso transition-all flex items-center justify-center" aria-label="Voltar ao topo">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="bg-espresso text-cream/80 py-12 border-t border-cream/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5 text-center sm:text-left">
+        <img 
+          src="logotipo.jpg" 
+          alt="Logotipo Café Angelita" 
+          class="w-12 h-12 rounded-full object-cover shrink-0 border-2 border-gold/40"
+        />
+        <div>
+          <span class="font-serif text-2xl font-semibold text-cream block leading-none">Café Angelita</span>
+          <p class="text-xs text-cream/60 mt-1">CLS 409 Bloco D, Loja 06 — Asa Sul, Brasília – DF · (61) 3242-0173</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+        <a href="index.html" class="hover:text-gold transition-colors">Início</a>
+        <a href="index.html#executivo" class="hover:text-gold transition-colors">Executivo</a>
+        <a href="index.html#localizacao" class="hover:text-gold transition-colors">Localização</a>
+        <a href="https://instagram.com/cafeangelita" target="_blank" rel="noopener" class="hover:text-gold transition-colors">Instagram</a>
+      </div>
+      <p class="text-xs text-cream/50">© 2026 Café Angelita. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- DADOS DO CARDÁPIO E LÓGICA DE FILTRO + 3D/SCROLL -->
+  <script>
+    const IMG = {
+      brunch: "https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=400&q=80",
+      paoQueijo: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80",
+      croissant: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=80",
+      sanduiche: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80",
+      salmao: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80",
+      ovos: "https://images.unsplash.com/photo-1525351326368-cabb5097775f?auto=format&fit=crop&w=400&q=80",
+      omelete: "https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=400&q=80",
+      frenchToast: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=400&q=80",
+      frutas: "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=400&q=80",
+      sobremesa: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80",
+      chocolateDoce: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80",
+      bruschetta: "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=400&q=80",
+      carne: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80",
+      sopa: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=80",
+      salada: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80",
+      massa: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=400&q=80",
+      camarao: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80",
+      espresso: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80",
+      cappuccino: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80",
+      chocolateQuente: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=400&q=80",
+      gelado: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80",
+      suco: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&q=80",
+      drink: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=400&q=80",
+      cerveja: "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=400&q=80"
+    };
+
+    const menuData = [
+      {
+        id: "combinados",
+        tabLabel: "Combinados de Café",
+        category: "Combinados de Café da Manhã",
+        subtitle: "Acompanham suco de laranja natural e uma bebida quente (expresso, coado, chocolate quente, latte ou chá). *Não oferecemos cappuccino nos combos.",
+        items: [
+          { code: "10", name: "Café Completo", price: "89,00", img: IMG.brunch, desc: "Ovos mexidos com bacon, queijo minas, iogurte com fruta e granola especial, geleia caseira, manteiga e pães artesanais de fermentação natural da casa." },
+          { code: "11", name: "Café Vegano", price: "93,00", tag: "VG", img: IMG.salada, desc: "Pães rústicos, berinjela em conserva, geleia da casa, homus, tomate e cebolas fatiados e salada de frutas (opção de café latte vegetal)." },
+          { code: "12", name: "Café Mineiro", price: "72,00", img: IMG.paoQueijo, desc: "Pães de queijo, bolo caseiro, queijo minas, peito de peru defumado, geleia caseira e pão da casa." },
+          { code: "13", name: "Café Francês", price: "69,00", tag: "VT", img: IMG.croissant, desc: "Croissant e pão brioche da casa, queijo brie, geleia artesanal e manteiga." },
+          { code: "14", name: "Para os Pequenos", price: "55,00", tag: "VT", img: IMG.paoQueijo, desc: "Pão brioche com Nutella, 1 pão de queijo, ovo mexido, chocolate quente ou frio e suco de laranja." },
+          { code: "15", name: "Café com Brioche Doce", price: "33,00", tag: "VT", img: IMG.croissant, desc: "Brioche de chocolate ou maçã, manteiga de leite, geleia da casa e uma bebida quente." },
+          { code: "16", name: "Café Light", price: "51,00", tag: "VT", img: IMG.ovos, desc: "Duas fatias de pão integral tostado, tomate e cebola, 2 ovos mexidos, muçarela de búfala e bebida quente." }
+        ]
+      },
+      {
+        id: "sanduiches",
+        tabLabel: "Sanduíches & Croissants",
+        category: "Sanduíches, Croques & Croissants",
+        subtitle: "Feitos com pães de fermentação natural da nossa padaria e presunto Royal curado por 7 dias na casa.",
+        items: [
+          { code: "150", name: "Croque Monsieur", price: "44,00", img: IMG.sanduiche, desc: "Pão de forma da casa recheado com presunto Royal, molho béchamel e queijo gruyère gratinado." },
+          { code: "151", name: "Croque Madame", price: "49,50", img: IMG.ovos, desc: "Croque Monsieur clássico coberto com um ovo frito de gema cremosa." },
+          { code: "152", name: "Sanduíche de Salmão e Cabra (Frio)", price: "54,00", img: IMG.salmao, desc: "Pão brioche recheado com salmão defumado na casa, queijo de cabra, sour cream artesanal e cebolinha." },
+          { code: "153", name: "Brioche com Carne Confitada", price: "47,00", img: IMG.sanduiche, desc: "Pão brioche com carne bovina confitada desfiada, parmesão, muçarela, alface e molho parmesan." },
+          { code: "158", name: "Brioche com Bacon", price: "49,00", img: IMG.sanduiche, desc: "Pão brioche com manteiga e molho aioli, queijo muçarela, ovo frito, bacon e parmesão ralado." },
+          { code: "154", name: "Croissant Royal", price: "39,00", img: IMG.croissant, desc: "Croissant folhado recheado com presunto Royal da casa e muçarela." },
+          { code: "155", name: "Croissant com Peru", price: "45,00", img: IMG.croissant, desc: "Recheado com peito de peru defumado, muçarela de búfala, tomate e mix de folhas." },
+          { code: "156", name: "Croissant com Salmão (Frio)", price: "48,50", img: IMG.croissant, desc: "Recheado com salmão defumado na casa, sour cream artesanal e mix de folhas." },
+          { code: "157", name: "Croissant com Frango (Frio)", price: "45,00", img: IMG.croissant, desc: "Pasta de frango desfiado, muçarela de búfala, tomate e mix de folhas." },
+          { code: "159", name: "Croissant com Brie", price: "48,50", tag: "VT", img: IMG.croissant, desc: "Queijo brie cremoso, damasco desidratado, folhas baby e um fio de mel." },
+          { code: "160", name: "Pan con Tomate", price: "28,00", tag: "VG", img: IMG.bruschetta, desc: "Tradicional receita espanhola de ciabatta com polpa de tomate fresco, azeite, pimenta-do-reino e toque de alho." },
+          { code: "163", name: "Sanduíche Royal", price: "46,00", img: IMG.sanduiche, desc: "Ciabatta com presunto Royal da casa, muçarela, sour cream e cebola caramelizada." },
+          { code: "166", name: "Sanduíche Rústico de Queijo com Pesto", price: "39,00", tag: "VT", img: IMG.sanduiche, desc: "Duas fatias de pão rústico com molho pesto, queijos muçarela e parmesão." },
+          { code: "167", name: "Sanduíche Carne Confitada", price: "46,00", img: IMG.sanduiche, desc: "Ciabatta com carne bovina confitada desfiada, muçarela, cebola caramelizada e molho aioli." },
+          { code: "170", name: "Ciabatta com Jamón", price: "53,00", img: IMG.sanduiche, desc: "Pão ciabatta com jamón, rúcula, muçarela de búfala e tomate seco da casa." },
+          { code: "175", name: "Brioche da Canastra", price: "36,00", tag: "VT", img: IMG.paoQueijo, desc: "Pão brioche com queijo Canastra, tomate e cebola." },
+          { code: "180", name: "Ciabatta com Tomate Assado", price: "49,00", tag: "VT", img: IMG.sanduiche, desc: "Pão ciabatta com tomate cereja assado, muçarela de búfala, manjericão e rúcula." },
+          { code: "185", name: "Ciabatta Vegana", price: "42,00", tag: "VG", img: IMG.sanduiche, desc: "Ciabatta com homus de grão-de-bico, berinjela em conserva, tomate seco da casa e mix de folhas." }
+        ]
+      },
+      {
+        id: "ovos-tartines",
+        tabLabel: "Ovos, Benedicts & Tartines",
+        category: "Ovos, Benedicts, Tartines & Omeletes",
+        subtitle: "Preparados na hora com ingredientes frescos e sour cream artesanal feito a partir de nata fresca.",
+        items: [
+          { code: "200", name: "Ovos Mexidos Simples", price: "22,00", tag: "VT", img: IMG.ovos, desc: "Cremosos, acompanhados de tostada de pão rústico." },
+          { code: "201", name: "Ovos Mexidos com Queijo Coalho", price: "31,00", tag: "VT", img: IMG.ovos, desc: "Acompanha tostada de pão rústico." },
+          { code: "202", name: "Ovos Mexidos com Bacon", price: "35,00", img: IMG.ovos, desc: "Acompanha tostada de pão rústico." },
+          { code: "205", name: "Ovos Mexidos com Bacon e Coalho", price: "43,00", img: IMG.ovos, desc: "Ovos mexidos, bacon crocante, queijo coalho grelhado, toque de mel e pão rústico." },
+          { code: "215", name: "Ovos Mexidos Completo", price: "49,50", img: IMG.brunch, desc: "Ovos mexidos, sour cream, tomate cereja, manjericão, bacon, saladinha da casa e pão rústico." },
+          { code: "230", name: "Benedict de Bacon", price: "49,50", img: IMG.ovos, desc: "Brioche da casa, 2 ovos pochê, bacon e molho Holandaise feito na hora. Acompanha saladinha." },
+          { code: "231", name: "Benedict de Jamón", price: "57,00", img: IMG.ovos, desc: "Brioche da casa, 2 ovos pochê, jamón e molho Holandaise feito na hora." },
+          { code: "233", name: "Benedict de Tomate Confitado", price: "49,50", tag: "VT", img: IMG.ovos, desc: "Brioche da casa, 2 ovos pochê, tomate confitado e molho Holandaise." },
+          { code: "235", name: "Benedict de Salmão Defumado", price: "57,00", img: IMG.salmao, desc: "Brioche da casa, 2 ovos pochê, salmão defumado na casa e molho Holandaise." },
+          { code: "250", name: "Tartine de Salmão", price: "54,00", img: IMG.salmao, desc: "Fatia de pão rústico com salmão defumado na casa, sour cream artesanal e cebola caramelizada." },
+          { code: "252", name: "Tartine de Brie e Jamón", price: "61,00", img: IMG.bruschetta, desc: "Polpa de tomate, queijo brie, jamón, berinjela em conserva e rúcula." },
+          { code: "254", name: "Tartine de Queijo de Cabra", price: "61,00", tag: "VT", img: IMG.bruschetta, desc: "Sour cream temperado, rúcula, queijo de cabra, figo desidratado e redução de aceto balsâmico." },
+          { code: "256", name: "Tartine Caprese", price: "49,00", tag: "VT", img: IMG.bruschetta, desc: "Tomate cereja e muçarela de búfala gratinados, finalizado com molho pesto." },
+          { code: "260", name: "Tartine de Carne Confitada", price: "53,00", img: IMG.carne, desc: "Carne bovina confitada, aioli, muçarela derretida, ovo pochê e molho Holandaise." },
+          { code: "270", name: "Tartine de Cogumelos", price: "58,00", tag: "VT", img: IMG.bruschetta, desc: "Cogumelos salteados no azeite, homus e redução de aceto balsâmico." },
+          { code: "300", name: "Omelete de Queijo", price: "42,00", tag: "VT", img: IMG.omelete, desc: "Recheado com muçarela. Acompanha saladinha da casa e sour cream." },
+          { code: "304", name: "Omelete Margherita", price: "47,00", tag: "VT", img: IMG.omelete, desc: "Muçarela, tomate e manjericão fresco." },
+          { code: "310", name: "Omelete de Cogumelos", price: "59,00", tag: "VT", img: IMG.omelete, desc: "Recheado com muçarela e coberto com mix de cogumelos e salsinha." },
+          { code: "320", name: "Omelete Royal", price: "48,00", img: IMG.omelete, desc: "Recheado com muçarela e presunto Royal da casa." }
+        ]
+      },
+      {
+        id: "lanchinhos-doces",
+        tabLabel: "Salgados, Tostadas & Doces",
+        category: "Salgados, Tostadas, French Toast & Sobremesas",
+        subtitle: "Clássicos de vitrine, tostadas na manteiga e doces de confeitaria francesa.",
+        items: [
+          { code: "100", name: "Pão Ciabatta Tostado com Manteiga", price: "14,90", tag: "VT", img: IMG.paoQueijo, desc: "Fermentação natural tostada na chapa." },
+          { code: "110", name: "Pão Brioche Tostado (2 fatias)", price: "10,00", tag: "VT", img: IMG.paoQueijo, desc: "Servido com manteiga de leite." },
+          { code: "111", name: "Pão Sem Glúten Tostado", price: "11,00", tag: "VT", img: IMG.paoQueijo, desc: "Duas fatias pequenas tostadas com manteiga." },
+          { code: "120", name: "Queijo Quente", price: "28,00", tag: "VT", img: IMG.sanduiche, desc: "Escolha pão brioche ou integral." },
+          { code: "129", name: "Tostada Completa de Presunto", price: "33,00", img: IMG.sanduiche, desc: "Queijo, presunto Royal da casa, tomate e cebola." },
+          { code: "136", name: "Croissant com Nutella", price: "26,50", tag: "VT", img: IMG.croissant, desc: "Croissant folhado quentinho recheado com Nutella." },
+          { code: "—", name: "Pão de Queijo (unid.)", price: "3,50", tag: "VT", img: IMG.paoQueijo, desc: "Assado na hora." },
+          { code: "—", name: "Coxinha de Frango / Folhado / Empadas", price: "16,50", img: IMG.paoQueijo, desc: "Coxinha de frango, folhado de presunto e queijo, empada de frango ou palmito (Camarão: R$ 18,00)." },
+          { code: "400", name: "French Toast Clássica", price: "36,00", tag: "VT", img: IMG.frenchToast, desc: "Fatia de brioche envolta em creme, tostada na manteiga com açúcar, canela, creme inglês e chantilly." },
+          { code: "401", name: "French Toast Chocolate", price: "39,00", tag: "VT", img: IMG.frenchToast, desc: "Com açúcar, canela, calda de chocolate e chantilly." },
+          { code: "420", name: "Salada de Frutas", price: "20,00", tag: "VG", img: IMG.frutas, desc: "Frutas frescas da estação." },
+          { code: "425", name: "Iogurte com Fruta e Granola", price: "24,50", tag: "VT", img: IMG.frutas, desc: "Adoçado com mel." },
+          { code: "492", name: "Crème Brûlée", price: "29,00", tag: "VT", img: IMG.sobremesa, desc: "Creme de baunilha clássico com crosta de açúcar maçaricado." },
+          { code: "493", name: "Panna Cotta", price: "26,00", tag: "VT", img: IMG.sobremesa, desc: "Mousse de baunilha com geleia artesanal." },
+          { code: "494", name: "Bolo com Sorvete", price: "33,00", tag: "VT", img: IMG.chocolateDoce, desc: "Bolo de chocolate quente com sorvete de creme e calda de chocolate." },
+          { code: "499", name: "Profiteroles", price: "37,00", tag: "VT", img: IMG.chocolateDoce, desc: "Carolinas recheadas com sorvete e calda quente de chocolate." },
+          { code: "490", name: "Mousse de Chocolate", price: "20,00", tag: "VT", img: IMG.chocolateDoce, desc: "Cremoso e intenso." },
+          { code: "497", name: "Manjar de Coco", price: "26,00", tag: "VT", img: IMG.sobremesa, desc: "Com calda artesanal de ameixa." }
+        ]
+      },
+      {
+        id: "almoco-jantar",
+        tabLabel: "Entradas, Pratos & Kids",
+        category: "Entradas, Saladas, Massas, Carnes & Kids",
+        subtitle: "Cozinha autoral para almoço e jantar.",
+        items: [
+          { code: "318", name: "Couvert Angelita", price: "46,00", tag: "VT", img: IMG.paoQueijo, desc: "Cesta de pães da casa acompanhada de manteiga, sour cream, homus, berinjela em conserva e tomate confitado." },
+          { code: "320", name: "Bruschetta de Tomate (4 unid.)", price: "27,00", tag: "VT", img: IMG.bruschetta, desc: "Tomates picados, muçarela e manjericão." },
+          { code: "321", name: "Bruschetta de Cogumelos (4 unid.)", price: "37,00", tag: "VT", img: IMG.bruschetta, desc: "Mix de cogumelos frescos salteados e sour cream." },
+          { code: "322", name: "Bruschetta de Berinjela (4 unid.)", price: "31,00", tag: "VG", img: IMG.bruschetta, desc: "Homus e berinjela em conserva." },
+          { code: "323", name: "Carpaccio de Filé Mignon", price: "89,00", img: IMG.carne, desc: "Ao molho de mostarda, alcaparras e parmesão. Acompanha cestinha de pães." },
+          { code: "331", name: "Filé ao Gorgonzola (Entrada)", price: "99,00", img: IMG.carne, desc: "Iscas de filé mignon ao molho gorgonzola com batata frita e pães." },
+          { code: "468", name: "Sopa de Cebola Gratinada", price: "51,00", img: IMG.sopa, desc: "Tradicional receita francesa com caldo de carne, pão mergulhado e queijo gruyère gratinado." },
+          { code: "359", name: "Salada Caprese", price: "53,00", tag: "VT", img: IMG.salada, desc: "Mix de folhas, tomate cereja, muçarela de búfala, manjericão e molho pesto." },
+          { code: "360", name: "Salada Caesar", price: "53,00", img: IMG.salada, desc: "Mix de folhas, filé de frango pochê, lascas de Grana Padano e molho Caesar." },
+          { code: "362", name: "Salada de Queijo de Cabra", price: "58,00", tag: "VT", img: IMG.salada, desc: "Mix de folhas, queijo de cabra, figo desidratado, nozes, tomate cereja e vinagrete de melaço." },
+          { code: "363", name: "Salada de Brie Maçaricado", price: "59,00", tag: "VT", img: IMG.salada, desc: "Folhas verdes, brie maçaricado com açúcar, damascos, parmesão e molho de mostarda e mel." },
+          { code: "379", name: "Espaguete à Carbonara", price: "69,00", img: IMG.massa, desc: "Preparado na tradição italiana com ovos, queijo parmesão e bacon." },
+          { code: "383", name: "Linguini com Camarões", price: "85,00", img: IMG.camarao, desc: "Linguini com camarões salteados e creme de limão siciliano." },
+          { code: "384", name: "Nhoque ao Pomodoro e Queijo de Cabra", price: "79,00", tag: "VT", img: IMG.massa, desc: "Nhoque de batata ao molho pomodoro, queijo de cabra, manjericão e pesto." },
+          { code: "395", name: "Nhoque à Bolonhesa", price: "74,00", img: IMG.massa, desc: "Nhoque de batata ao molho pomodoro e carne moída." },
+          { code: "389", name: "Paillard de Filé e Talharim Alfredo", price: "77,00", img: IMG.carne, desc: "Talharim da casa ao molho de natas e queijo sobre fatia fina de filé mignon grelhado." },
+          { code: "390", name: "Filé ao Molho Funghi", price: "89,00", img: IMG.carne, desc: "Filé mignon ao molho funghi com cogumelos frescos, risoto de parmesão ou talharim alho e óleo." },
+          { code: "391", name: "Risoto de Camarão", price: "82,00", img: IMG.camarao, desc: "Risoto cremoso ao molho pomodoro e camarões." },
+          { code: "398", name: "Picadinho KIDS", price: "49,00", img: IMG.carne, desc: "Picadinho de filé mignon, arroz branco e batata frita." },
+          { code: "399", name: "Franguinho KIDS", price: "42,00", img: IMG.ovos, desc: "Tirinhas de frango grelhado, arroz branco, ovo frito e batata frita." }
+        ]
+      },
+      {
+        id: "cafes-bebidas",
+        tabLabel: "Cafés & Bebidas",
+        category: "Cafés Especiais, Chocolates, Sucos & Vitaminas",
+        subtitle: "Métodos filtrados (Hario V60 e Prensa Francesa), espressos, bebidas geladas e opções com leite vegetal.",
+        items: [
+          { code: "630", name: "Expresso / Expresso Duplo", price: "10,50 / 16,50", tag: "VG", img: IMG.espresso, desc: "Grãos especiais selecionados." },
+          { code: "633", name: "Café Latte (Tradicional ou Vegetal)", price: "16,50 / 21,00", tag: "VT", img: IMG.cappuccino, desc: "Expresso com leite vaporizado cremoso." },
+          { code: "640", name: "Prensa Francesa (150ml / 300ml)", price: "16,50 a 35,00", tag: "VG", img: IMG.espresso, desc: "Cafés especiais A, B ou C extraídos na hora." },
+          { code: "650", name: "Hario V60 (150ml / 300ml)", price: "16,50 a 35,00", tag: "VG", img: IMG.espresso, desc: "Filtrado com doçura e acidez equilibradas (Cafés A, B ou C)." },
+          { code: "660", name: "Cappuccino Italiano", price: "17,50", tag: "VT", img: IMG.cappuccino, desc: "Expresso e leite vaporizado (opção leite vegetal R$ 22,00)." },
+          { code: "659", name: "Cappuccino Caramelo Salgado / Avelã / Baunilha", price: "20,00", tag: "VT", img: IMG.cappuccino, desc: "Com leite vegetal: R$ 25,00." },
+          { code: "670", name: "Caramel Mocha / Chocolate Mocha / Banoffee Coffee", price: "22,00", tag: "VT", img: IMG.chocolateQuente, desc: "Bebidas autorais à base de espresso." },
+          { code: "673", name: "Affogato", price: "23,00", tag: "VT", img: IMG.gelado, desc: "Café espresso quente sobre sorvete de creme." },
+          { code: "675", name: "Irish Coffee / Café com Baileys", price: "32,00 / 28,50", img: IMG.cappuccino, desc: "Clássicos cafeteiros alcoólicos." },
+          { code: "685", name: "Chocolate Quente Amargo 70%", price: "22,00", tag: "VT", img: IMG.chocolateQuente, desc: "Cremoso com chocolate 70% cacau (com leite vegetal R$ 26,50; com conhaque e chantilly R$ 33,00)." },
+          { code: "690", name: "Frapês (Chocolate, Avelã, Banana ou Café com Óreo)", price: "28,00", tag: "VT", img: IMG.gelado, desc: "Batidos e gelados." },
+          { code: "694", name: "Iced Latte Caramelo Salgado", price: "21,00", tag: "VT", img: IMG.gelado, desc: "Refrescante com espresso, leite gelado e caramelo salgado." },
+          { code: "696", name: "Fresh Coffee (Maracujá, Banana ou Limão)", price: "18,50", tag: "VG", img: IMG.gelado, desc: "Extração cítrica e refrescante de café." },
+          { code: "475", name: "Vitaminas Naturais", price: "20,00 a 23,00", tag: "VT", img: IMG.suco, desc: "Morango com mel; Banana, canela e mel; ou Mamão, banana e mel (opção leite vegetal ou sem lactose)." },
+          { code: "500", name: "Sucos Naturais & Especiais", price: "14,00 a 16,50", tag: "VG", img: IMG.suco, desc: "Laranja, Limão, Abacaxi, Morango, Laranja com Beterraba, Abacaxi com Espinafre e Hortelã." }
+        ]
+      },
+      {
+        id: "drinks",
+        tabLabel: "Drinks & Cervejas",
+        category: "Drinks, Coquetéis & Cervejas",
+        subtitle: "Carta de coquetelaria clássica e refrescante para acompanhar a tarde ou o jantar.",
+        items: [
+          { code: "700", name: "Mimosa", price: "29,00", img: IMG.drink, desc: "Espumante Brut com suco de laranja natural." },
+          { code: "701", name: "Kir Royal", price: "35,00", img: IMG.drink, desc: "Espumante Brut com licor de cassis." },
+          { code: "703", name: "Aperol Spritz", price: "36,00", img: IMG.drink, desc: "Aperol, espumante Brut e água com gás." },
+          { code: "710", name: "Negroni", price: "39,00", img: IMG.drink, desc: "Gin importado, Campari e Vermute Rosso." },
+          { code: "712", name: "Gin Tônica / Gin Tropical", price: "36,00 / 39,00", img: IMG.drink, desc: "Gin importado com tônica ou energético tropical." },
+          { code: "720", name: "Moscow Mule", price: "41,00", img: IMG.drink, desc: "Vodka Absolut, ginger beer, sumo de limão e espuma de gengibre." },
+          { code: "730", name: "Boulevardier", price: "39,00", img: IMG.drink, desc: "Bourbon, Campari e Vermute Rosso." },
+          { code: "733", name: "Expresso 43", price: "32,00", img: IMG.drink, desc: "Licor 43 batido com café espresso." },
+          { code: "731", name: "Mojito / Margarita", price: "36,00 / 37,00", img: IMG.drink, desc: "Clássicos preparados na hora." },
+          { code: "740", name: "Caipirinhas & Caipiroskas", price: "23,00 a 30,00", img: IMG.drink, desc: "Cachaça 51, Cachaça Premium, Smirnoff ou Absolut." },
+          { code: "751", name: "Cervejas Long Neck", price: "13,50 a 19,50", img: IMG.cerveja, desc: "Budweiser, Stella Artois, Stella Sem Glúten, Heineken, Heineken Zero e Cerveja Especial WAY." }
+        ]
+      }
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialCat = urlParams.get("cat");
+    let activeCategory = menuData.some(c => c.id === initialCat) ? initialCat : "all";
+    let activeDiet = "all";
+    let searchQuery = "";
+
+    const categoryTabsEl = document.getElementById("category-tabs");
+    const menuContainerEl = document.getElementById("menu-container");
+    const searchInputEl = document.getElementById("menu-search");
+    const clearSearchBtn = document.getElementById("clear-search");
+    const progressEl = document.getElementById("scroll-progress");
+
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      if (progressEl) progressEl.style.width = `${pct}%`;
+    }
+
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+    function attachTilt3D(el, maxTilt = 5) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (window.matchMedia("(hover: none)").matches) return;
+
+      el.addEventListener("mousemove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+
+        const tiltY = (x - 0.5) * maxTilt * 2;
+        const tiltX = (0.5 - y) * maxTilt * 2;
+
+        el.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+        el.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+        el.style.setProperty("--glare-x", `${(x * 100).toFixed(1)}%`);
+        el.style.setProperty("--glare-y", `${(y * 100).toFixed(1)}%`);
+        el.classList.add("card-3d-lift");
+      });
+
+      el.addEventListener("mouseleave", () => {
+        el.classList.remove("card-3d-lift");
+        el.style.setProperty("--tilt-x", "0deg");
+        el.style.setProperty("--tilt-y", "0deg");
+      });
+    }
+
+    function enhanceMotionElements() {
+      document.querySelectorAll(".reveal-3d").forEach((el) => revealObserver.observe(el));
+      document.querySelectorAll(".card-3d").forEach((el) => attachTilt3D(el, 5));
+    }
+
+    function renderCategoryTabs() {
+      const allBtn = `<button data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${activeCategory === 'all' ? 'bg-gold text-espresso font-semibold shadow-sm' : 'bg-white text-roast hover:bg-sand border border-espresso/10'}">Todas as Seções</button>`;
+      const catBtns = menuData.map(cat => `
+        <button data-cat="${cat.id}" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${activeCategory === cat.id ? 'bg-gold text-espresso font-semibold shadow-sm' : 'bg-white text-roast hover:bg-sand border border-espresso/10'}">
+          ${cat.tabLabel || cat.category}
+        </button>
+      `).join("");
+      categoryTabsEl.innerHTML = allBtn + catBtns;
+
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderMenu();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderMenu() {
+      const q = searchQuery.toLowerCase().trim();
+      let html = "";
+
+      menuData.forEach(section => {
+        if (activeCategory !== "all" && section.id !== activeCategory) return;
+
+        const filteredItems = section.items.filter(item => {
+          const matchesDiet =
+            activeDiet === "all" ||
+            (activeDiet === "VT" && (item.tag === "VT" || item.tag === "VG")) ||
+            (activeDiet === "VG" && item.tag === "VG");
+
+          const matchesSearch =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.code.toLowerCase().includes(q);
+
+          return matchesDiet && matchesSearch;
+        });
+
+        if (filteredItems.length === 0) return;
+
+        html += `
+          <section id="${section.id}" class="space-y-6 reveal-3d">
+            <div class="border-b border-espresso/15 pb-3">
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">${section.category}</h2>
+              <p class="text-sm text-latte mt-1">${section.subtitle}</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              ${filteredItems.map(item => `
+                <div class="card-3d relative p-4 rounded-2xl bg-white border border-espresso/10 hover:border-gold/60 flex items-start gap-4 shadow-sm">
+                  <div class="glare-3d"></div>
+                  <img 
+                    src="${item.img}" 
+                    alt="${item.name}" 
+                    loading="lazy"
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover shrink-0 border border-espresso/10 bg-sand"
+                  />
+                  <div class="flex-1 min-w-0 flex flex-col justify-between gap-2">
+                    <div class="space-y-1">
+                      <div class="flex items-start justify-between gap-2">
+                        <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">${item.name}</h3>
+                        <span class="font-serif text-xl font-bold text-espresso whitespace-nowrap shrink-0">R$ ${item.price}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-roast/75 leading-relaxed">${item.desc}</p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap pt-0.5">
+                      ${item.code !== "—" ? `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-sand text-latte">#${item.code}</span>` : ""}
+                      ${item.tag === "VT" ? `<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sage/15 text-sage font-semibold">Vegetariano</span>` : ""}
+                      ${item.tag === "VG" ? `<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sage text-cream font-semibold">Vegano</span>` : ""}
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      if (!html) {
+        html = `
+          <div class="text-center py-16 bg-white rounded-2xl border border-espresso/10 reveal-3d">
+            <p class="font-serif text-2xl text-espresso">Nenhum item encontrado com esses filtros.</p>
+            <p class="text-sm text-latte mt-1">Tente limpar a busca ou selecionar outra categoria.</p>
+          </div>
+        `;
+      }
+
+      menuContainerEl.innerHTML = html;
+      enhanceMotionElements();
+    }
+
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !searchQuery);
+      renderMenu();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInputEl.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderMenu();
+    });
+
+    document.querySelectorAll(".diet-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".diet-btn").forEach(b => {
+          b.classList.remove("bg-espresso", "text-cream");
+          b.classList.add("bg-white", "text-roast");
+        });
+        btn.classList.remove("bg-white", "text-roast");
+        btn.classList.add("bg-espresso", "text-cream");
+        activeDiet = btn.dataset.diet;
+        renderMenu();
+      });
+    });
+
+    renderCategoryTabs();
+    renderMenu();
+  </script>
+</body>
+</html>

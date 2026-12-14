@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Angelita — Café, Bistrô & Restaurante | 409 Sul, Brasília</title>
+  <meta name="description" content="Café e bistrô de inspiração europeia na Asa Sul, Brasília. Café da manhã, brunch, almoço executivo, jantar e confeitaria artesanal." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F2EAE0',
+            espresso: '#231812',
+            roast: '#3D291E',
+            latte: '#8C6D53',
+            gold: '#C49A5B',
+            sage: '#4A5D4E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF6F0; }
+    ::-webkit-scrollbar-thumb { background: #C49A5B; border-radius: 999px; }
+
+    /* Efeitos 3D & Scroll */
+    .scene-3d {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    .card-3d-lift {
+      transform: translate3d(var(--rx, 0px), var(--ry, 0px), 0) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale3d(1.02, 1.02, 1.02);
+      box-shadow: 0 24px 48px -12px rgba(35, 24, 18, 0.22);
+    }
+
+    .card-3d-depth {
+      transform: translateZ(26px);
+    }
+
+    .glare-3d {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 250, 240, 0.32) 0%,
+        rgba(196, 154, 91, 0.08) 38%,
+        transparent 70%
+      );
+      z-index: 20;
+    }
+
+    .card-3d:hover .glare-3d {
+      opacity: 1;
+    }
+
+    .reveal-3d {
+      opacity: 0;
+      transform: translate3d(0, 36px, -40px) rotateX(8deg);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-3d.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotateX(0deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-3d, .reveal-3d {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .glare-3d { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-gold/30 selection:text-espresso overflow-x-hidden">
+
+  <!-- BARRA DE PROGRESSO DO SCROLL -->
+  <div class="fixed top-0 inset-x-0 z-[60] h-1 bg-espresso/10 pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-latte via-gold to-roast transition-[width] duration-75"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-1 inset-x-0 z-50 transition-all duration-300 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img 
+          src="logotipo.jpg" 
+          alt="Logotipo Café Angelita" 
+          class="w-12 h-12 rounded-full object-cover ring-1 ring-espresso/15 shadow-sm group-hover:scale-105 transition-transform duration-300"
+        />
+        <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.25em] text-latte border-l border-espresso/15 pl-3">
+          Café · Bistrô · 409 Sul
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-roast">
+        <a href="#sobre" class="hover:text-gold transition-colors">A Casa</a>
+        <a href="#ambientes" class="hover:text-gold transition-colors">Ambientes</a>
+        <a href="#executivo" class="hover:text-gold transition-colors">Menu Executivo</a>
+        <a href="cardapio.html" class="hover:text-gold transition-colors">Cardápio</a>
+        <a href="#localizacao" class="hover:text-gold transition-colors">Localização</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="cardapio.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-medium hover:bg-roast transition-all shadow-sm">
+          <span>Cardápio Completo</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-espresso hover:bg-sand" aria-label="Abrir menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-espresso/10 px-6 py-5 space-y-4">
+      <a href="#sobre" class="block text-base font-medium text-espresso">A Casa</a>
+      <a href="#ambientes" class="block text-base font-medium text-espresso">Ambientes</a>
+      <a href="#executivo" class="block text-base font-medium text-espresso">Menu Executivo</a>
+      <a href="cardapio.html" class="block text-base font-semibold text-gold">Abrir Cardápio Completo →</a>
+      <a href="#localizacao" class="block text-base font-medium text-espresso">Localização & Horários</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 scene-3d">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Texto -->
+        <div class="lg:col-span-6 space-y-6 reveal-3d is-visible">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-espresso/10 text-xs uppercase tracking-[0.2em] text-roast">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            Asa Sul · Brasília — DF
+          </div>
+          
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[64px] font-semibold leading-[1.05] text-espresso">
+            A alma de um <span class="italic font-normal text-latte">bistrô europeu</span> no coração de Brasília.
+          </h1>
+          
+          <p class="text-base sm:text-lg text-roast/80 leading-relaxed max-w-xl">
+            Do café da manhã artesanal ao jantar sob luz acolhedora. Pães de fermentação natural assados na casa, salmão defumado próprio, brunchs completos e gastronomia autoral na 409 Sul.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="cardapio.html" class="px-7 py-4 rounded-full bg-espresso text-cream text-xs uppercase tracking-[0.18em] font-semibold hover:bg-roast hover:-translate-y-0.5 transition-all shadow-md">
+              Acessar Cardápio
+            </a>
+            <a href="#executivo" class="px-7 py-4 rounded-full border border-espresso/25 text-espresso text-xs uppercase tracking-[0.18em] font-semibold hover:bg-sand hover:-translate-y-0.5 transition-all">
+              Menu Executivo
+            </a>
+          </div>
+
+          <!-- Destaques rápidos -->
+          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-espresso/10">
+            <div>
+              <p class="font-serif text-2xl font-bold text-espresso">Fermentação</p>
+              <p class="text-xs text-latte mt-0.5">Padaria própria diária</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-espresso">4 Ambientes</p>
+              <p class="text-xs text-latte mt-0.5">Mezanino, pátio e varanda</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-espresso">08h às 22h30</p>
+              <p class="text-xs text-latte mt-0.5">Café, almoço e jantar</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Composição Visual 3D + Parallax -->
+        <div class="lg:col-span-6 relative">
+          <div id="hero-card-3d" class="card-3d relative rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/5] max-h-[620px] mx-auto border-4 border-white">
+            <div class="glare-3d"></div>
+            <img 
+              id="hero-parallax-img"
+              src="Cafe_Angelita_01.jpg" 
+              alt="Fachada iluminada à noite do Café Angelita na 409 Sul, Brasília" 
+              class="w-full h-full object-cover scale-105 transition-transform duration-150"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/15 to-transparent"></div>
+            <div class="card-3d-depth absolute bottom-6 left-6 right-6 text-cream">
+              <span class="text-[11px] uppercase tracking-[0.2em] text-gold block mb-1">CLS 409 Bloco D · Loja 06</span>
+              <p class="font-serif text-2xl">Charme europeu, iluminação acolhedora e sabores autorais na Asa Sul</p>
+            </div>
+          </div>
+
+          <!-- Card flutuante com logotipo -->
+          <div class="hidden sm:flex items-center gap-4 bg-cream/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-espresso/10 absolute -bottom-6 -left-6 max-w-xs z-30">
+            <img 
+              src="logotipo.jpg" 
+              alt="Selo Café Angelita" 
+              class="w-12 h-12 rounded-full object-cover shrink-0 border border-espresso/10"
+            />
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-espresso">Produção Artesanal</p>
+              <p class="text-xs text-roast/75 mt-0.5">Presunto Royal curado por 7 dias, salmão defumado e pães próprios.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE A CASA -->
+  <section id="sobre" class="py-20 bg-sand/70 border-y border-espresso/10 scene-3d">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-4 reveal-3d">
+          <div class="card-3d relative rounded-3xl overflow-hidden shadow-xl border-4 border-white">
+            <div class="glare-3d"></div>
+            <img src="Cafe_Angelita_02.jpg" alt="Fachada diurna, toldos e mesas externas do Café Angelita" class="w-full h-72 sm:h-80 object-cover">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="card-3d relative rounded-2xl overflow-hidden shadow-md border-2 border-white">
+              <div class="glare-3d"></div>
+              <img src="Cafe_Angelita_05.jpg" alt="Balcão de padaria e confeitaria com pães artesanais" class="h-44 w-full object-cover">
+            </div>
+            <div class="card-3d relative rounded-2xl overflow-hidden shadow-md border-2 border-white">
+              <div class="glare-3d"></div>
+              <img src="Cafe_Angelita_04.jpg" alt="Luminárias clássicas, flores e mesas no corredor da casa" class="h-44 w-full object-cover">
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-6 reveal-3d">
+          <div class="inline-flex items-center gap-3">
+            <img src="logotipo.jpg" alt="Logotipo Café Angelita" class="w-11 h-11 rounded-full object-cover border border-espresso/15 shadow-sm">
+            <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Nossa História & Essência</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso leading-tight">
+            Beleza, história e afeto em cada detalhe.
+          </h2>
+          <p class="text-roast/85 leading-relaxed">
+            O <strong>Café Angelita</strong> nasceu em Brasília para trazer mais beleza e charme à cidade. Com decoração exuberante e requintada, nosso café e restaurante remete aos clássicos salões europeus ricos em histórias e detalhes.
+          </p>
+          <p class="text-roast/85 leading-relaxed">
+            Nosso cardápio acompanha o ritmo do seu dia: você pode começar a manhã com pães de fermentação natural, ovos pochê, tartines e vitaminas; aproveitar nossos brunchs e menus executivos completos no almoço; e, ao cair da noite, desfrutar de um jantar intimista sob uma iluminação pensada para tornar a casa ainda mais encantadora.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-xl bg-cream border border-espresso/10">
+              <p class="font-serif text-lg font-bold text-espresso">Padaria Própria</p>
+              <p class="text-xs text-roast/75 mt-1">Brioches, ciabattas e pães rústicos assados diariamente.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-cream border border-espresso/10">
+              <p class="font-serif text-lg font-bold text-espresso">Defumação da Casa</p>
+              <p class="text-xs text-roast/75 mt-1">Salmão defumado artesanalmente e Presunto Royal próprio.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-cream border border-espresso/10">
+              <p class="font-serif text-lg font-bold text-espresso">Para Toda Família</p>
+              <p class="text-xs text-roast/75 mt-1">Opções vegetarianas, veganas, sem glúten e menu kids.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMBIENTES -->
+  <section id="ambientes" class="py-20 scene-3d">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 reveal-3d">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Experiência Arquitetônica</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso mt-2">Quatro atmosferas, um só endereço</h2>
+        <p class="text-roast/80 mt-3">Escolha o cenário ideal para o seu momento — de reuniões reservadas a manhãs em família ao ar livre.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card-3d reveal-3d relative group bg-white rounded-2xl overflow-hidden border border-espresso/10 shadow-sm">
+          <div class="glare-3d"></div>
+          <div class="h-52 overflow-hidden">
+            <img src="Cafe_Angelita_08.jpg" alt="Salão térreo do Café Angelita com teto listrado e mesas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] uppercase tracking-widest text-gold font-semibold">01 · Salão Principal</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-1">Térreo Parisiense</h3>
+            <p class="text-sm text-roast/75 mt-2 leading-relaxed">A energia vibrante de uma autêntica cafeteria francesa, cercada por detalhes clássicos e aroma de café fresco.</p>
+          </div>
+        </div>
+
+        <div class="card-3d reveal-3d relative group bg-white rounded-2xl overflow-hidden border border-espresso/10 shadow-sm">
+          <div class="glare-3d"></div>
+          <div class="h-52 overflow-hidden">
+            <img src="Cafe_Angelita_07.jpg" alt="Poltronas estofadas e quadros artísticos no ambiente reservado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] uppercase tracking-widest text-gold font-semibold">02 · Intimista</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-1">Mezanino Reservado</h3>
+            <p class="text-sm text-roast/75 mt-2 leading-relaxed">Espaço mais reservado e super confortável, ideal para conversas tranquilas, leitura ou encontros especiais.</p>
+          </div>
+        </div>
+
+        <div class="card-3d reveal-3d relative group bg-white rounded-2xl overflow-hidden border border-espresso/10 shadow-sm">
+          <div class="glare-3d"></div>
+          <div class="h-52 overflow-hidden">
+            <img src="Cafe_Angelita_03.jpg" alt="Varanda com mesas postas, cadeiras de vime e pergolado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] uppercase tracking-widest text-gold font-semibold">03 · Ao Ar Livre</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-1">Varanda Lateral</h3>
+            <p class="text-sm text-roast/75 mt-2 leading-relaxed">Perfeita para quem prefere um jantar descontraído ou bons drinks sob a iluminação acolhedora da noite.</p>
+          </div>
+        </div>
+
+        <div class="card-3d reveal-3d relative group bg-white rounded-2xl overflow-hidden border border-espresso/10 shadow-sm">
+          <div class="glare-3d"></div>
+          <div class="h-52 overflow-hidden">
+            <img src="Cafe_Angelita_06.jpg" alt="Pátio com fonte, mesas ao ar livre e parquinho infantil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] uppercase tracking-widest text-gold font-semibold">04 · Jardim & Família</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-1">Pátio com Fonte</h3>
+            <p class="text-sm text-roast/75 mt-2 leading-relaxed">Uma grande mesa comunitária ao som da nossa fonte enquanto as crianças se divertem no parquinho.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VITRINE DE ATALHOS PARA O CARDÁPIO -->
+  <section class="py-20 bg-sand/60 border-t border-espresso/10 scene-3d">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-3d">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Gastronomia & Cafeteria</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso mt-2">Explore Nosso Cardápio</h2>
+          <p class="text-roast/80 mt-2 max-w-xl">Escolha uma seção abaixo para abrir diretamente no cardápio digital interativo.</p>
+        </div>
+        <a href="cardapio.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-semibold hover:bg-roast transition-all self-start md:self-auto">
+          <span>Ver Cardápio Completo</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="cardapio.html?cat=combinados" class="card-3d reveal-3d relative group p-6 rounded-2xl bg-white border border-espresso/10 hover:border-gold shadow-sm flex flex-col justify-between">
+          <div class="glare-3d"></div>
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Manhã & Brunch</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-1 group-hover:text-latte transition-colors">Combinados de Café</h3>
+            <p class="text-sm text-roast/75 mt-2">Café Completo, Francês, Mineiro, Vegano, Light e opções para os pequenos.</p>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-espresso mt-5 inline-flex items-center gap-1.5">Explorar seção <span>→</span></span>
+        </a>
+
+        <a href="cardapio.html?cat=sanduiches" class="card-3d reveal-3d relative group p-6 rounded-2xl bg-white border border-espresso/10 hover:border-gold shadow-sm flex flex-col justify-between">
+          <div class="glare-3d"></div>
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Padaria Artesanal</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-1 group-hover:text-latte transition-colors">Sanduíches, Croques & Croissants</h3>
+            <p class="text-sm text-roast/75 mt-2">Croque Monsieur, Madame, ciabattas, brioches e presunto Royal da casa.</p>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-espresso mt-5 inline-flex items-center gap-1.5">Explorar seção <span>→</span></span>
+        </a>
+
+        <a href="cardapio.html?cat=ovos-tartines" class="card-3d reveal-3d relative group p-6 rounded-2xl bg-white border border-espresso/10 hover:border-gold shadow-sm flex flex-col justify-between">
+          <div class="glare-3d"></div>
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Clássicos Europeus</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-1 group-hover:text-latte transition-colors">Ovos, Benedicts & Tartines</h3>
+            <p class="text-sm text-roast/75 mt-2">Ovos pochê com molho Holandaise feito na hora, omeletes e tartines no pão rústico.</p>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-espresso mt-5 inline-flex items-center gap-1.5">Explorar seção <span>→</span></span>
+        </a>
+
+        <a href="cardapio.html?cat=almoco-jantar" class="card-3d reveal-3d relative group p-6 rounded-2xl bg-white border border-espresso/10 hover:border-gold shadow-sm flex flex-col justify-between">
+          <div class="glare-3d"></div>
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Bistrô</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-1 group-hover:text-latte transition-colors">Entradas, Massas & Carnes</h3>
+            <p class="text-sm text-roast/75 mt-2">Carpaccio, sopa de cebola gratinada, risotos, massas artesanais e pratos kids.</p>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-espresso mt-5 inline-flex items-center gap-1.5">Explorar seção <span>→</span></span>
+        </a>
+
+        <a href="cardapio.html?cat=cafes-bebidas" class="card-3d reveal-3d relative group p-6 rounded-2xl bg-white border border-espresso/10 hover:border-gold shadow-sm flex flex-col justify-between">
+          <div class="glare-3d"></div>
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Barista</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-1 group-hover:text-latte transition-colors">Cafés Especiais & Bebidas</h3>
+            <p class="text-sm text-roast/75 mt-2">Hario V60, Prensa Francesa, cappuccinos, chocolates quentes, sucos e vitaminas.</p>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-espresso mt-5 inline-flex items-center gap-1.5">Explorar seção <span>→</span></span>
+        </a>
+
+        <a href="cardapio.html?cat=drinks" class="card-3d reveal-3d relative group p-6 rounded-2xl bg-white border border-espresso/10 hover:border-gold shadow-sm flex flex-col justify-between">
+          <div class="glare-3d"></div>
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Coquetelaria</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-1 group-hover:text-latte transition-colors">Drinks & Cervejas</h3>
+            <p class="text-sm text-roast/75 mt-2">Mimosa, Aperol Spritz, Negroni, Moscow Mule, Expresso 43 e long necks.</p>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-espresso mt-5 inline-flex items-center gap-1.5">Explorar seção <span>→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU EXECUTIVO (MENU DE PRIMAVERA) -->
+  <section id="executivo" class="py-20 bg-espresso text-cream scene-3d">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-cream/15 reveal-3d">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Almoço & Jantar · 409 Sul</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold mt-2">Menu Executivo — Primavera</h2>
+          <p class="text-cream/75 mt-2 max-w-2xl">
+            Entrada, prato principal e sobremesa, com opções vegetariana e leve. Servido no almoço todos os dias (12h às 15h / fins de semana até 15h30) e no jantar de segunda a sábado (18h às 22h30).
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-full bg-cream/10 text-gold border border-gold/30">Prato Executivo: R$ 68</span>
+          <span class="px-3 py-1.5 rounded-full bg-cream/10 text-gold border border-gold/30">Menu Duplo: R$ 82</span>
+          <span class="px-3 py-1.5 rounded-full bg-gold text-espresso font-semibold">Menu Completo: R$ 95</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 pt-12">
+        <!-- Coluna Etapas -->
+        <div class="lg:col-span-8 space-y-10 reveal-3d">
+          <!-- Entradas -->
+          <div>
+            <h3 class="font-serif text-2xl text-gold mb-4 flex items-center gap-3">
+              <span>01. Entradas</span>
+              <span class="h-px flex-1 bg-cream/15"></span>
+            </h3>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Salada Tropical</p>
+                <p class="text-xs text-cream/70 mt-1">Salada verde com frutas da estação e queijo cremoso.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Salada Caprese</p>
+                <p class="text-xs text-cream/70 mt-1">Tomate fresco, muçarela de búfala, manjericão e pesto.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Creme de Abóbora</p>
+                <p class="text-xs text-cream/70 mt-1">Aveludado, finalizado com azeite trufado.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pratos Principais -->
+          <div>
+            <h3 class="font-serif text-2xl text-gold mb-4 flex items-center gap-3">
+              <span>02. Pratos Principais</span>
+              <span class="h-px flex-1 bg-cream/15"></span>
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Salmão ao Molho de Maracujá</p>
+                <p class="text-xs text-cream/70 mt-1">Com purê de batatas e brócolis japonês.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Picadinho de Filé Mignon</p>
+                <p class="text-xs text-cream/70 mt-1">Arroz branco, farofa de bacon, ovo pochê e banana frita.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Frango à Brasileira</p>
+                <p class="text-xs text-cream/70 mt-1">Coxa e sobrecoxa com arroz de brócolis, farofa de ovos e batata frita.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Filé Mignon ao Molho de Gorgonzola</p>
+                <p class="text-xs text-cream/70 mt-1">Escalope de filé grelhado com arroz de limão siciliano.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Linguini ao Pesto com Camarões</p>
+                <p class="text-xs text-cream/70 mt-1">Com azeitonas e alcaparras.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Risoto de Funghi</p>
+                <p class="text-xs text-cream/70 mt-1">Arroz arbóreo cremoso com cogumelos funghi.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-medium text-cream">Picadinho à Brasileira</p>
+                  <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-sage text-cream">Vegetariano</span>
+                </div>
+                <p class="text-xs text-cream/70 mt-1">Arroz de brócolis, farofa de ovos e fritas.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-medium text-cream">Filé ao Molho Roti</p>
+                  <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-gold/20 text-gold">Opção Leve</span>
+                </div>
+                <p class="text-xs text-cream/70 mt-1">Com salada de parmesão e tomate (com ou sem arroz branco).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sobremesas -->
+          <div>
+            <h3 class="font-serif text-2xl text-gold mb-4 flex items-center gap-3">
+              <span>03. Sobremesas</span>
+              <span class="h-px flex-1 bg-cream/15"></span>
+            </h3>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Merengue de Banana</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Mousse de Chocolate</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-medium text-cream">Rodelas de Abacaxi Fresco</p>
+                <p class="text-xs text-cream/70 mt-1">Com caramelo salgado.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela de Combinações 3D -->
+        <div class="lg:col-span-4 reveal-3d">
+          <div class="card-3d relative bg-roast/70 border border-gold/30 rounded-3xl p-7 sticky top-28">
+            <div class="glare-3d"></div>
+            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Monte do seu jeito</span>
+            <h3 class="font-serif text-3xl font-semibold mt-1 mb-6">Combinações & Valores</h3>
+            
+            <ul class="space-y-4 text-sm">
+              <li class="flex justify-between items-start pb-3 border-b border-cream/10">
+                <div>
+                  <p class="font-medium">Prato Executivo</p>
+                  <p class="text-xs text-cream/65">Somente o prato principal</p>
+                </div>
+                <span class="font-serif text-xl font-semibold text-gold">R$ 68</span>
+              </li>
+              <li class="flex justify-between items-start pb-3 border-b border-cream/10">
+                <div>
+                  <p class="font-medium">Menu Duplo</p>
+                  <p class="text-xs text-cream/65">Entrada + principal, ou principal + sobremesa</p>
+                </div>
+                <span class="font-serif text-xl font-semibold text-gold">R$ 82</span>
+              </li>
+              <li class="flex justify-between items-start pb-3 border-b border-cream/10">
+                <div>
+                  <p class="font-medium">Menu Completo</p>
+                  <p class="text-xs text-cream/65">Entrada + prato principal + sobremesa</p>
+                </div>
+                <span class="font-serif text-xl font-semibold text-gold">R$ 95</span>
+              </li>
+              <li class="flex justify-between items-start pb-3 border-b border-cream/10">
+                <div>
+                  <p class="font-medium">Menu Duplo + Taça</p>
+                  <p class="text-xs text-cream/65">Acompanha vinho ou espumante</p>
+                </div>
+                <span class="font-serif text-xl font-semibold text-gold">R$ 99</span>
+              </li>
+              <li class="flex justify-between items-start pb-3 border-b border-cream/10">
+                <div>
+                  <p class="font-medium">Menu Completo + Taça</p>
+                  <p class="text-xs text-cream/65">3 etapas + vinho ou espumante</p>
+                </div>
+                <span class="font-serif text-xl font-semibold text-gold">R$ 112</span>
+              </li>
+              <li class="flex justify-between items-center text-xs text-cream/80 pt-1">
+                <span>Entradinha avulsa</span>
+                <span class="font-semibold text-cream">R$ 20</span>
+              </li>
+              <li class="flex justify-between items-center text-xs text-cream/80">
+                <span>Somente a sobremesa</span>
+                <span class="font-semibold text-cream">R$ 26</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO & HORÁRIOS -->
+  <section id="localizacao" class="py-20 bg-sand border-t border-espresso/10 scene-3d">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+        <div class="lg:col-span-5 reveal-3d bg-white p-8 sm:p-10 rounded-3xl border border-espresso/10 shadow-sm flex flex-col justify-between space-y-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Visite o Café Angelita</span>
+            <h2 class="font-serif text-4xl font-semibold text-espresso mt-2">Endereço & Horários</h2>
+            
+            <div class="mt-6 space-y-5 text-sm text-roast">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-full bg-cream flex items-center justify-center text-gold shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-espresso">CLS 409 Bloco D, Loja 06</p>
+                  <p class="text-roast/75">Asa Sul, Brasília — DF · CEP 70258-540</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-full bg-cream flex items-center justify-center text-gold shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="space-y-1">
+                  <p class="font-semibold text-espresso">Horário de Funcionamento</p>
+                  <p class="text-roast/80"><strong>Segunda a Sábado:</strong> 08h às 22h30</p>
+                  <p class="text-roast/80"><strong>Domingo:</strong> 08h às 17h</p>
+                  <p class="text-xs text-latte pt-1">Almoço Executivo: Seg–Sex 12h–15h | Sáb, Dom e Feriados 12h–15h30. Jantar Executivo: Seg–Sáb 18h–22h30.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-full bg-cream flex items-center justify-center text-gold shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-espresso">Telefone & Reservas</p>
+                  <a href="tel:+556132420173" class="text-roast/80 hover:text-gold transition-colors">(61) 3242-0173</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-4 border-t border-espresso/10">
+            <a href="https://maps.google.com/?q=CLS+409+Bloco+D+Loja+06+Asa+Sul+Brasilia" target="_blank" rel="noopener" class="flex-1 text-center px-5 py-3.5 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-semibold hover:bg-roast transition-colors">
+              Abrir no Google Maps
+            </a>
+            <a href="https://instagram.com/cafeangelita" target="_blank" rel="noopener" class="px-5 py-3.5 rounded-full border border-espresso/20 text-espresso text-xs uppercase tracking-widest font-semibold hover:bg-cream transition-colors">
+              @cafeangelita
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal-3d flex flex-col gap-6">
+          <div class="card-3d relative rounded-3xl overflow-hidden border border-espresso/10 shadow-sm h-64 sm:h-72">
+            <div class="glare-3d"></div>
+            <img src="Cafe_Angelita_09.jpg" alt="Espaço coberto com pergolado, cortinas e mesas do Café Angelita" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent"></div>
+            <div class="card-3d-depth absolute bottom-5 left-6 right-6 text-cream">
+              <span class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">CLS 409 Bloco D · Loja 06</span>
+              <p class="font-serif text-2xl">Nossa casa na Asa Sul, Brasília</p>
+            </div>
+          </div>
+          <div class="rounded-3xl overflow-hidden border border-espresso/10 shadow-sm flex-1 min-h-[260px]">
+            <iframe 
+              title="Mapa Café Angelita CLS 409 Sul"
+              src="https://www.google.com/maps?q=Cafe+Angelita+CLS+409+Bloco+D+Brasilia+DF&output=embed" 
+              class="w-full h-full min-h-[260px] border-0" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-espresso text-cream/80 py-12 border-t border-cream/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5 text-center sm:text-left">
+        <img 
+          src="logotipo.jpg" 
+          alt="Logotipo Café Angelita" 
+          class="w-12 h-12 rounded-full object-cover shrink-0 border-2 border-gold/40"
+        />
+        <div>
+          <span class="font-serif text-2xl font-semibold text-cream block leading-none">Café Angelita</span>
+          <p class="text-xs text-cream/60 mt-1">CLS 409 Bloco D, Loja 06 — Asa Sul, Brasília – DF · (61) 3242-0173</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-6 text-xs uppercase tracking-widest">
+        <a href="#sobre" class="hover:text-gold transition-colors">A Casa</a>
+        <a href="#executivo" class="hover:text-gold transition-colors">Executivo</a>
+        <a href="cardapio.html" class="hover:text-gold transition-colors">Cardápio</a>
+        <a href="https://instagram.com/cafeangelita" target="_blank" rel="noopener" class="hover:text-gold transition-colors">Instagram</a>
+      </div>
+      <p class="text-xs text-cream/50">© 2026 Café Angelita. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    const progressEl = document.getElementById("scroll-progress");
+    const heroImgEl = document.getElementById("hero-parallax-img");
+
+    function handleScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      if (progressEl) progressEl.style.width = `${pct}%`;
+
+      if (heroImgEl && window.innerWidth >= 768) {
+        const offset = Math.min(40, scrollTop * 0.08);
+        heroImgEl.style.transform = `scale(1.06) translate3d(0, ${offset}px, 0)`;
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    document.querySelectorAll(".reveal-3d").forEach((el) => observer.observe(el));
+
+    function attachTilt3D(el, maxTilt = 7) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (window.matchMedia("(hover: none)").matches) return;
+
+      el.addEventListener("mousemove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+
+        const tiltY = (x - 0.5) * maxTilt * 2;
+        const tiltX = (0.5 - y) * maxTilt * 2;
+
+        el.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+        el.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+        el.style.setProperty("--glare-x", `${(x * 100).toFixed(1)}%`);
+        el.style.setProperty("--glare-y", `${(y * 100).toFixed(1)}%`);
+        el.classList.add("card-3d-lift");
+      });
+
+      el.addEventListener("mouseleave", () => {
+        el.classList.remove("card-3d-lift");
+        el.style.setProperty("--tilt-x", "0deg");
+        el.style.setProperty("--tilt-y", "0deg");
+      });
+    }
+
+    document.querySelectorAll(".card-3d").forEach((el) => attachTilt3D(el, 6));
+  </script>
+</body>
+</html>
