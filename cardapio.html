@@ -39,6 +39,9 @@
     ::-webkit-scrollbar-track { background: #FAF6F0; }
     ::-webkit-scrollbar-thumb { background: #C49A5B; border-radius: 999px; }
 
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     .scene-3d {
       perspective: 1200px;
       transform-style: preserve-3d;
@@ -104,14 +107,14 @@
 
   <!-- NAVBAR -->
   <header class="fixed top-1 inset-x-0 z-50 bg-cream/95 backdrop-blur-md border-b border-espresso/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3 group">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
         <img 
           src="logotipo.jpg" 
           alt="Logotipo Café Angelita" 
-          class="w-12 h-12 rounded-full object-cover ring-1 ring-espresso/15 shadow-sm group-hover:scale-105 transition-transform duration-300"
+          class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover ring-1 ring-espresso/15 shadow-sm group-hover:scale-105 transition-transform duration-300"
         />
-        <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.25em] text-latte border-l border-espresso/15 pl-3">
+        <span class="hidden lg:inline-block text-[10px] uppercase tracking-[0.25em] text-latte border-l border-espresso/15 pl-3">
           Cardápio Digital · 409 Sul
         </span>
       </a>
@@ -125,7 +128,7 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-espresso/20 text-espresso text-xs uppercase tracking-widest font-semibold hover:bg-sand transition-all">
+        <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-espresso/20 text-espresso text-xs uppercase tracking-widest font-semibold hover:bg-sand transition-all whitespace-nowrap">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
           <span>Início</span>
         </a>
@@ -134,7 +137,7 @@
   </header>
 
   <!-- CABEÇALHO DA PÁGINA DE CARDÁPIO -->
-  <section class="pt-28 pb-10 bg-sand/70 border-b border-espresso/10">
+  <section class="pt-28 pb-8 sm:pb-10 bg-sand/70 border-b border-espresso/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
@@ -153,7 +156,7 @@
 
   <!-- BARRA STICKY DE BUSCA E FILTROS -->
   <div class="sticky top-[84px] z-40 bg-cream/95 backdrop-blur-md border-b border-espresso/10 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
       <div class="flex flex-col md:flex-row gap-3 justify-between">
         <div class="relative flex-1">
           <svg class="w-5 h-5 text-latte absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
@@ -166,25 +169,28 @@
           <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-latte hover:text-espresso px-2 py-1">Limpar</button>
         </div>
 
-        <div class="flex items-center gap-2 flex-wrap">
-          <button data-diet="all" class="diet-btn px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-espresso text-cream transition-all">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 md:pb-0 md:flex-wrap">
+          <button data-diet="all" class="diet-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-espresso text-cream transition-all">
             Todos
           </button>
-          <button data-diet="VT" class="diet-btn px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-white text-roast hover:bg-sand border border-espresso/10 transition-all">
+          <button data-diet="VT" class="diet-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-white text-roast hover:bg-sand border border-espresso/10 transition-all">
             🌿 Vegetariano (VT)
           </button>
-          <button data-diet="VG" class="diet-btn px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-white text-roast hover:bg-sand border border-espresso/10 transition-all">
+          <button data-diet="VG" class="diet-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-white text-roast hover:bg-sand border border-espresso/10 transition-all">
             🌱 Vegano (VG)
           </button>
         </div>
       </div>
 
-      <div id="category-tabs" class="flex items-center gap-2 flex-wrap pt-1"></div>
+      <!-- Abas de seções com rolagem horizontal suave -->
+      <div class="relative -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-1 pr-6"></div>
+      </div>
     </div>
   </div>
 
   <!-- CONTEÚDO DO CARDÁPIO -->
-  <main class="py-12 scene-3d">
+  <main class="py-10 sm:py-12 scene-3d">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div id="menu-container" class="space-y-14"></div>
 
@@ -486,9 +492,9 @@
     }
 
     function renderCategoryTabs() {
-      const allBtn = `<button data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${activeCategory === 'all' ? 'bg-gold text-espresso font-semibold shadow-sm' : 'bg-white text-roast hover:bg-sand border border-espresso/10'}">Todas as Seções</button>`;
+      const allBtn = `<button data-cat="all" class="cat-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium transition-all ${activeCategory === 'all' ? 'bg-gold text-espresso font-semibold shadow-sm' : 'bg-white text-roast hover:bg-sand border border-espresso/10'}">Todas as Seções</button>`;
       const catBtns = menuData.map(cat => `
-        <button data-cat="${cat.id}" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${activeCategory === cat.id ? 'bg-gold text-espresso font-semibold shadow-sm' : 'bg-white text-roast hover:bg-sand border border-espresso/10'}">
+        <button data-cat="${cat.id}" class="cat-btn shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium transition-all ${activeCategory === cat.id ? 'bg-gold text-espresso font-semibold shadow-sm' : 'bg-white text-roast hover:bg-sand border border-espresso/10'}">
           ${cat.tabLabel || cat.category}
         </button>
       `).join("");
@@ -498,6 +504,7 @@
         btn.addEventListener("click", () => {
           activeCategory = btn.dataset.cat;
           renderCategoryTabs();
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
           renderMenu();
           window.scrollTo({ top: 180, behavior: "smooth" });
         });
